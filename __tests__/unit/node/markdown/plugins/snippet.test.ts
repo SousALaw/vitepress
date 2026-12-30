@@ -231,6 +231,26 @@ describe('node/markdown/plugins/snippet', () => {
       expect(html).toContain('const real = 1')
     })
 
+    test.each(['示例', 'cafe\u0301', 'part-٢'])(
+      'imports the snippet region named %s',
+      async (name) => {
+        await write(
+          'demo.ts',
+          [
+            `// #region ${name}`,
+            'const included = 42',
+            `// #endregion ${name}`,
+            'const outside = 0'
+          ].join('\n')
+        )
+
+        const { html, env } = await render(`<<< ./demo.ts#${name}`)
+        expect(env.includes).toEqual([path.join(root, 'demo.ts')])
+        expect(html).toContain('const included = 42')
+        expect(html).not.toContain('const outside')
+      }
+    )
+
     test('concatenates all regions with the requested name', async () => {
       await write(
         'regions.ts',

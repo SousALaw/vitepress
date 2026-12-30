@@ -34,7 +34,7 @@ type FenceRenderer = NonNullable<MarkdownItAsync['renderer']['rules']['fence']>
 
 const snippetMarker = '<<<'
 
-const regionRE = /#([\w.-]+)$/
+const regionRE = /#([\p{L}\p{M}\p{Nd}_.-]+)$/u
 const separatorRE = /[\\/]/
 const extensionRE = /\.([a-zA-Z0-9]+)$/
 const linesRE = /^\d+(?:[,-]\d+)*$/
